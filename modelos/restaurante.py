@@ -2,6 +2,7 @@
 ## Categoria = String
 ## Ativo = Boolean
 from modelos.avaliacao import Avaliacao # Importa a classe Avaliação do arquivo avaliacao.py
+from modelos.cardapio.item_cardapio import ItemCardapio
 
 class Restaurante:
     restaurantes = []
@@ -11,6 +12,7 @@ class Restaurante:
         self._categoria = categoria.upper()
         self._ativo = False ## _ativo é um atributo privado
         self._avaliacao = []
+        self._cardapio = []
         Restaurante.restaurantes.append(self)
     ## __str__ é o método que mostra os atributos da classe
     def __str__(self):
@@ -45,3 +47,19 @@ class Restaurante:
         quantidade_de_notas = len(self._avaliacao) # Conta a quantidade de avaliações
         media = round(soma_das_notas / quantidade_de_notas, 1) # Calcula a média
         return media
+    
+    def adicionar_no_cardapio(self, item):
+        if isinstance(item, ItemCardapio): # Verifica se o item é uma instância de ItemCardapio ou suas subclasses
+            self._cardapio.append(item)
+
+    @property
+    def exibir_cardapio(self):
+       print(f'Cardapio do Restaurante {self._nome}:\n')
+       for i,item in enumerate(self._cardapio, start = 1):
+            if hasattr(item, 'descricao'):
+               mensagem_prato = f'{i}. Nome:{item._nome} | Preço: R${item._preco:.2f} |  Descrição: {item.descricao}'
+               print(mensagem_prato)
+            else:
+               mensagem_bebida = f'{i}. Nome:{item._nome} | Preço: R${item._preco:.2f} | Tamanho: {item.tamanho}'
+               print(mensagem_bebida)
+            
